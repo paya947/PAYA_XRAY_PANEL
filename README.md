@@ -1,41 +1,127 @@
-# PAYA XRAY PANEL
+# 🚀 PAYA XRAY PANEL
 
-Ultra Modern web manager for Xray Core on Ubuntu/Debian.
+**A modern web-based management panel for Xray-core**
 
-## Included
-- Interactive installer: SQLite or MariaDB, panel port, admin credentials, public host.
-- Xray Core installation and systemd service.
-- Admin login with password hashing and CSRF protection.
-- Create/delete inbound entries for VLESS, VMess, Trojan and Shadowsocks.
-- Create/enable/disable/delete clients, connection links and QR codes.
-- TCP, WebSocket and gRPC transport selection.
+پنل مدیریت مدرن و تحت وب برای مدیریت سرویس Xray-core روی سرورهای Ubuntu و Debian.
 
-## Important limitations in this initial release
-- TLS and REALITY are deliberately not exposed in the form yet. Correct deployment requires certificate/key or REALITY keypair/server-name/short-ID management; do not treat a plain TCP inbound as encrypted.
-- Usage accounting, per-client traffic quotas, subscription endpoint, multi-admin roles, and automatic certificate provisioning are not implemented yet.
-- Generated VMess/Shadowsocks links are basic templates and should be tested with the exact client app you use.
-- Do not expose the Flask/Gunicorn panel directly to the Internet. Put it behind HTTPS with Nginx/Caddy, restrict access by firewall/VPN, and use a strong unique password.
-- The panel service currently runs as root because it invokes systemctl and writes Xray config. For production, split privileged Xray operations into a narrowly scoped root helper and run the web process unprivileged.
+---
 
-## Install
-Extract the archive on a fresh supported server, then:
+## ✨ امکانات
+
+- رابط کاربری مدرن و واکنش‌گرا (Ultra Modern UI)
+- ورود مدیر با نام کاربری و رمز عبور
+- ذخیره امن رمز عبور به‌صورت Hash
+- پشتیبانی از SQLite
+- پشتیبانی از MySQL / MariaDB
+- ساخت و حذف Inbound
+- مدیریت کاربران و کلاینت‌ها
+- ساخت لینک اتصال و QR Code
+- پشتیبانی از پروتکل‌های:
+  - VLESS
+  - VMess
+  - Trojan
+  - Shadowsocks
+- پشتیبانی پایه از Transportهای TCP، WebSocket و gRPC
+- مدیریت سرویس Xray از پنل
+
+## 🖥️ سیستم‌عامل‌های پشتیبانی‌شده
+
+- Ubuntu
+- Debian
+
+## ⚙️ فناوری‌ها
+
+| بخش | فناوری |
+|---|---|
+| Backend | Python / Flask |
+| Frontend | HTML / CSS |
+| Database | SQLite / MySQL |
+| VPN Core | Xray-core |
+| Web Server | Gunicorn |
+
+## 📦 نصب
+
+ابتدا مخزن را دریافت کنید:
 
 ```bash
-cd paya-xray-panel
+git clone https://github.com/paya947/PAYA_XRAY_PANEL.git
+```
+
+وارد پوشه پروژه شوید:
+
+```bash
+cd PAYA_XRAY_PANEL
+```
+
+نصب‌کننده را اجرا کنید:
+
+```bash
 sudo bash install.sh
 ```
 
-Supported targets: Ubuntu 22.04/24.04 and Debian 12/13, amd64 or arm64.
+در مراحل نصب:
+1. نوع دیتابیس را انتخاب کنید.
+2. پورت پنل را مشخص کنید.
+3. نام کاربری مدیر را وارد کنید.
+4. یک رمز عبور قوی انتخاب کنید.
+5. در صورت داشتن دامنه، آن را وارد کنید.
 
-## Service commands
-```bash
-systemctl status paya-xray-panel
-systemctl status xray
-journalctl -u paya-xray-panel -f
-journalctl -u xray -f
+## 🌐 دسترسی به پنل
+
+پس از نصب، از این آدرس استفاده کنید:
+
+```text
+http://SERVER-IP:2053
 ```
 
-## Security notes
-- Back up `/opt/paya-xray-panel/data/` and `/usr/local/etc/xray/config.json`.
-- Use HTTPS and a firewall. Do not leave panel port publicly open without TLS and access restrictions.
-- Rotate credentials if the server is shared.
+اگر پورت دیگری هنگام نصب انتخاب کرده‌اید، همان پورت را جایگزین کنید.
+
+## 🔐 نکات امنیتی
+
+- برای پنل از رمز عبور قوی استفاده کنید.
+- دسترسی پورت پنل را با Firewall محدود کنید.
+- برای استفاده عمومی، HTTPS را با Reverse Proxy تنظیم کنید.
+- رمزها و فایل‌های `.env` را در GitHub عمومی منتشر نکنید.
+- قبل از استفاده عملیاتی، تنظیمات Firewall و سرویس Xray را بررسی کنید.
+
+## ⚠️ محدودیت‌های نسخه فعلی
+
+این نسخه اولیه است و هنوز امکانات زیر را به‌طور کامل پیاده‌سازی نکرده است:
+
+- TLS و REALITY
+- محاسبه و محدودسازی ترافیک مصرفی
+- API اشتراک کامل
+- مدیریت پیشرفته کاربران و سهمیه‌ها
+
+بنابراین این نسخه را قبل از تکمیل و بررسی امنیتی، یک پنل Production-ready در نظر نگیرید.
+
+## 📁 ساختار پروژه
+
+```text
+PAYA_XRAY_PANEL/
+├── app.py
+├── install.sh
+├── requirements.txt
+├── .env.example
+├── README.md
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── inbounds.html
+│   ├── clients.html
+│   ├── link.html
+│   └── settings.html
+└── static/
+    └── style.css
+```
+
+## 👨‍💻 Developer
+
+**PAYA XRAY PANEL**
+
+Created by PAYA
+
+## 📜 License
+
+این پروژه برای استفاده و آزمایش شخصی ارائه شده است. پیش از انتشار عمومی، مجوز مناسب پروژه را مشخص کنید.
